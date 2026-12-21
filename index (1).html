@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samiria Lima · Nail Designer</title>
+<meta name="claude:search" content="Protótipo de site de agendamento para a manicure e nail designer Samiria Lima. O cliente escolhe o serviço, o horário e informa nome e WhatsApp; a profissional configura horários, avisos e confirma solicitações pelo WhatsApp. Visual em dourado, preto e mármore branco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4f0;--card:#fff;--ink:#1a1714;--muted:#7b7266;--line:#e7dfd0;--gold:#b48a35;--gold-d:#8c6a22;--gold-l:#f1dd9d;--grad:linear-gradient(135deg,#8c6a22,#d9b765 42%,#f4e1a6 58%,#b48a35);--ok:#3d7a54;--warn:#b5532f;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Montserrat",system-ui,sans-serif;--script:"Great Vibes","Brush Script MT",cursive;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121010;--card:#1c1917;--ink:#f3eee4;--muted:#a79e8f;--line:#2f2a23}}
+:root[data-theme="dark"]{--bg:#121010;--card:#1c1917;--ink:#f3eee4;--muted:#a79e8f;--line:#2f2a23}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);background-image:radial-gradient(ellipse 60% 40% at 15% 0%,rgba(180,138,53,.10),transparent),radial-gradient(ellipse 50% 40% at 90% 30%,rgba(180,138,53,.07),transparent);line-height:1.6;font-size:15px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.mono{font-family:var(--script);font-size:34px;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand b{display:block;font-family:var(--serif);font-size:22px;letter-spacing:.06em;line-height:1}
+.brand small{display:block;font-size:9.5px;letter-spacing:.32em;color:var(--gold-d)}
+nav{display:flex;gap:6px;align-items:center}
+nav a{padding:8px 14px;border-radius:99px;text-decoration:none;color:var(--muted);font-weight:500;font-size:14px}
+nav a.on{color:var(--ink);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:13px 26px;font-weight:600;font-size:15px;text-decoration:none;background:var(--grad);color:#2a1d05;box-shadow:0 8px 22px -8px rgba(140,106,34,.6);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(140,106,34,.7)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.btn.dark{background:var(--ink);color:var(--bg);box-shadow:none}
+.btn.sm{padding:8px 16px;font-size:13px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,7vw,76px);line-height:1;margin:0 0 18px;letter-spacing:-.01em}
+.hero h1 em{display:block;font-family:var(--script);font-style:normal;font-weight:400;font-size:1.15em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.1em 0}
+.hero p{color:var(--muted);max-width:44ch;margin:0 0 26px;font-size:16px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero svg{width:100%;max-width:380px;justify-self:center;filter:drop-shadow(0 20px 30px rgba(140,106,34,.25))}
+.sw{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.6s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+h2.t{font-family:var(--serif);font-size:clamp(30px,4.4vw,44px);font-weight:600;margin:0 0 6px;line-height:1.1}
+.sub{color:var(--muted);margin:0 0 24px}
+section.blk{padding:34px 0}
+.notices{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.notice{display:flex;gap:14px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold)}
+.notice i{font-style:normal;font-size:22px}
+.notice b{display:block;font-family:var(--serif);font-size:19px;line-height:1.2}
+.notice span{color:var(--muted);font-size:14px}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 14px;margin:0 -20px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(300px,72%);aspect-ratio:4/5;border-radius:22px;scroll-snap-align:center;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:18px;color:#fff;box-shadow:0 18px 34px -18px rgba(0,0,0,.45)}
+.slide svg{position:absolute;inset:0;margin:auto;width:46%;opacity:.55}
+.slide span{position:relative;font-family:var(--serif);font-size:22px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.slide small{position:absolute;top:14px;left:16px;font-size:11px;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:99px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:4px}
+.dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:var(--line);transition:.3s}
+.dots button.on{width:26px;background:var(--gold)}
+.svcs{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.svc{text-align:left;padding:18px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);transition:.2s;position:relative}
+.svc:hover{border-color:var(--gold);transform:translateY(-3px)}
+.svc.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card));box-shadow:0 10px 26px -14px rgba(140,106,34,.7)}
+.svc .ic{font-size:26px}
+.svc b{display:block;font-family:var(--serif);font-size:21px;margin-top:6px;line-height:1.15}
+.svc small{color:var(--muted)}
+.svc .ck{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;background:var(--grad);display:none;place-items:center;font-size:12px;color:#2a1d05}
+.svc.on .ck{display:grid}
+.how{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.how div{padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.how b{font-family:var(--serif);font-size:22px;display:block}
+.how span{color:var(--muted);font-size:14px}
+footer{margin-top:40px;padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+footer a{color:var(--gold-d);cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 20px 40px -30px rgba(0,0,0,.35)}
+.prog{display:flex;gap:8px;margin:26px 0 22px}
+.prog i{flex:1;height:5px;border-radius:9px;background:var(--line);transition:.3s}
+.prog i.on{background:var(--grad)}
+.days{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.day{flex:0 0 64px;padding:10px 0;border-radius:16px;border:1.5px solid var(--line);background:var(--card);text-align:center;line-height:1.2}
+.day small{display:block;color:var(--muted);font-size:11px;text-transform:capitalize}
+.day b{font-family:var(--serif);font-size:26px;display:block}
+.day.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day.on small{color:var(--gold-l)}
+.day[disabled]{opacity:.35;pointer-events:none}
+.day.has::after{content:"";display:block;width:5px;height:5px;margin:3px auto 0;border-radius:50%;background:var(--gold)}
+.times{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chip{padding:10px 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:500}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--grad);border-color:transparent;color:#2a1d05}
+.chip.busy{opacity:.35;text-decoration:line-through;pointer-events:none}
+label{display:block;font-weight:600;font-size:13px;margin:16px 0 6px}
+label small{color:var(--muted);font-weight:400}
+input,textarea{width:100%;padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+input:focus,textarea:focus{border-color:var(--gold);outline:0}
+.row{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:24px;flex-wrap:wrap}
+.sum{padding:16px;border-radius:16px;background:color-mix(in srgb,var(--gold) 10%,transparent);font-size:14px;margin-top:20px}
+.sum b{font-family:var(--serif);font-size:18px}
+.thanks{text-align:center;padding:50px 0}
+.seal{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:44px;color:#2a1d05;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.thanks h1{font-family:var(--serif);font-size:clamp(34px,6vw,54px);margin:0 0 8px;line-height:1.05}
+.thanks p{color:var(--muted);max-width:46ch;margin:0 auto 20px}
+.panel{display:grid;grid-template-columns:210px 1fr;gap:26px;padding:30px 0}
+.side{display:flex;flex-direction:column;gap:6px;align-self:start;position:sticky;top:90px}
+.side button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:12px 16px;border-radius:14px;border:0;background:transparent;color:var(--muted);font-weight:500}
+.side button.on{background:var(--ink);color:var(--bg)}
+.badge{background:var(--grad);color:#2a1d05;border-radius:99px;font-size:12px;padding:1px 9px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.stat{padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.stat b{font-family:var(--serif);font-size:38px;line-height:1;display:block}
+.stat span{color:var(--muted);font-size:13px}
+.req{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.req b{font-family:var(--serif);font-size:21px}
+.req p{margin:2px 0;color:var(--muted);font-size:14px}
+.st{font-size:12px;font-weight:600;padding:3px 11px;border-radius:99px}
+.st.pendente{background:#f6e3b4;color:#6b4c0c}.st.confirmado{background:#d6ecd9;color:#25603a}.st.recusado{background:#f3d5cc;color:#8a3a1f}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{padding:7px 16px;border-radius:99px;border:1.5px solid var(--line);background:transparent}
+.tabs button.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.empty{padding:36px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:18px}
+.nrow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:99px;font-size:14px;transition:.3s;z-index:9;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:34px}.hero svg{max-width:240px;order:-1}.panel{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;position:static}.side button{white-space:nowrap}nav a:not(.cta-n){display:none}.stats{gap:8px}.stat b{font-size:30px}}
+input,textarea{font-size:16px}
+.svc .pr{display:block;font-style:normal;font-weight:600;color:var(--gold);margin-top:6px}
+.demo{display:flex;gap:6px;align-items:center;justify-content:center;padding:6px 10px;background:var(--ink);color:var(--bg);font-size:12px}
+.demo span{opacity:.6;margin-right:6px}
+.demo a{color:inherit;padding:4px 14px;border-radius:99px;text-decoration:none;opacity:.7}
+.demo a.on{background:var(--grad);color:#2a1d05;opacity:1;font-weight:600}
+@media(max-width:760px){.side{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:6;flex-direction:row;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}.side button{flex:1;justify-content:center;gap:6px;padding:11px 6px;font-size:13px}.panel{padding-bottom:96px}}
+@media(max-width:520px){.wrap{padding:0 16px}.svcs{grid-template-columns:1fr 1fr;gap:10px}.svc{padding:14px}.svc b{font-size:19px}.svc small{font-size:12px;display:block;line-height:1.35}.card{padding:20px 16px;border-radius:20px}.hero h1{font-size:44px}.hero{padding-bottom:20px}.hero .cta .btn{flex:1}.btn{padding:14px 22px}.btn.sm{padding:11px 16px}.row .btn{flex:1}.day{flex-basis:58px}.req{padding:14px}.req>div:last-child{width:100%}.req>div:last-child .btn{flex:1}.car{margin:0 -16px;padding:6px 16px 14px}.nrow{flex-wrap:wrap}.stat{padding:12px}.stat span{font-size:12px;display:block;line-height:1.3}.brand b{font-size:19px}.chip{padding:11px 16px}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:18px}.gi{aspect-ratio:4/5;border-radius:14px;position:relative}.gi button{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.sw{stroke-dashoffset:0}}
+
+body{overflow-x:clip}
+.panel{display:block;max-width:560px;margin:0 auto;padding:18px 0 calc(104px + env(safe-area-inset-bottom,0px))}
+.panel>div{min-width:0}
+.panel h2.t{font-size:30px}
+.side{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:6;display:flex;flex-direction:row;gap:2px;overflow:visible;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 24px -18px rgba(0,0,0,.4)}
+.side button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 2px;border-radius:14px;font-size:11px;font-weight:600;background:transparent;color:var(--muted)}
+.side button.on{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--ink)}
+.bi{position:relative;font-size:22px;line-height:1.15}
+.bi .badge{position:absolute;top:-5px;right:-14px;font-size:10px;padding:0 6px;font-style:normal;line-height:16px}
+.pro .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.panel .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.panel .tabs button{white-space:nowrap}
+.panel .req{flex-direction:column;align-items:stretch;gap:12px}
+.panel .req>div:last-child{display:flex;gap:8px;width:100%}
+.panel .req .btn{flex:1}
+.panel .times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.panel .chip{text-align:center;padding:14px 0}
+.panel .row{flex-direction:column;align-items:stretch}
+.panel .row>span:empty{display:none}
+.panel .row .btn,.panel .row input{width:100%}
+.panel .nrow{flex-wrap:wrap;gap:8px}
+.panel .nrow>span:last-child{margin-left:auto}
+.panel .stats{gap:8px}.panel .stat{padding:12px}.panel .stat b{font-size:30px}.panel .stat span{font-size:12px;display:block;line-height:1.3}
+.panel .gal{grid-template-columns:repeat(3,1fr)}
+</style>
+</head>
+<body>
+<div id="hd"></div>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script>
+var $=function(s){return document.querySelector(s)};
+var pad=function(n){return String(n).padStart(2,"0")};
+var key=function(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+var addD=function(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
+var fromKey=function(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2],12)};
+var wd=function(k){return fromKey(k).toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")};
+var longD=function(k){return fromKey(k).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var SB_URL="https://phaxwvjjnvdfmxsinntw.supabase.co",SB_KEY="sb_publishable_qurceXikPP_tqdbYAE5b4A_ZCJNdkJK";
+var sb=supabase.createClient(SB_URL,SB_KEY);
+var EM={"Mão":"✋","Pé":"🦶","Esmaltação em gel":"💅","Unhas postiças":"💖","Banho de gel":"💎","Alongamento":"✨","Manutenção":"🔧","Unha decorada":"🎨"};
+var SERV=[],PH=[],avail={},taken={},reqs=[],notices=[],session=null,lt,SIG="";
+var ALL=["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00"];
+function tot(a){return SERV.filter(function(s){return a.indexOf(s[1])>-1}).reduce(function(x,s){return x+s[3]},0)}
+async function load(){
+ var t=key(addD(0));
+ var q=[sb.from("services").select("*").order("position"),sb.from("availability").select("day,time").gte("day",t),sb.from("taken_slots").select("day,time").gte("day",t),sb.from("notices").select("*").order("created_at",{ascending:false}),sb.from("gallery").select("*").order("position").order("id")];
+ if(session)q.push(sb.from("bookings").select("*").order("created_at",{ascending:false}));
+ var r=await Promise.all(q);
+ if(r[0].error)toast("Erro ao carregar: "+r[0].error.message);
+ SERV=(r[0].data||[]).map(function(s){return[EM[s.name]||"💅",s.name,s.description||"",Number(s.price),s.visible,s.id]});
+ avail={};(r[1].data||[]).forEach(function(x){(avail[x.day]=avail[x.day]||[]).push(x.time.slice(0,5))});
+ Object.keys(avail).forEach(function(k){avail[k].sort()});
+ taken={};(r[2].data||[]).forEach(function(x){taken[x.day+"|"+x.time.slice(0,5)]=1});
+ notices=(r[3].data||[]).map(function(n){return{id:n.id,ic:n.icon||"📣",t:n.title,d:n.body||""}});
+ PH=(r[4].data||[]).map(function(g){return{id:g.id,path:g.path,l:g.label||"",img:sb.storage.from("gallery").getPublicUrl(g.path).data.publicUrl}});
+ reqs=session?(r[5].data||[]).map(function(b){return{id:b.id,name:b.name,phone:b.phone,svc:b.services,date:b.day,time:b.time.slice(0,5),obs:b.notes||"",st:b.status}}):[];
+}
+function sg(){return JSON.stringify([SERV,PH,avail,taken,notices,reqs])}
+function shrink(f){return new Promise(function(ok){var im=new Image();im.onload=function(){var k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){ok(b||f)},"image/jpeg",.82)};im.onerror=function(){ok(f)};im.src=URL.createObjectURL(f)})}
+async function run(p){var r=await p;if(r.error){toast("Erro: "+r.error.message);throw r.error}return r}
+var S={svc:[],date:null,time:null,name:"",phone:"",obs:"",step:1,last:null};
+var P={tab:"req",f:"todos",day:key(addD(1))};
+var toastT;
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2400)}
+function busy(k,t){return !!taken[k+"|"+t]}
+function free(k){return(avail[k]||[]).filter(function(t){return!busy(k,t)}).sort()}
+function wa(r,msg){var n=r.phone.replace(/\D/g,"");if(n.length<=11)n="55"+n;window.open("https://wa.me/"+n+"?text="+encodeURIComponent(msg),"_blank","noopener")}
+var carT=null;
+function header(pro,r){
+ $("#hd").innerHTML='<header class="top"><div class="wrap"><a class="brand" href="#inicio"><span class="mono">sl</span><span><b>Samiria Lima</b><small>NAIL DESIGNER</small></span></a><nav>'+(pro?'<a href="#inicio">Ver site</a><a class="cta-n" data-act="logout" href="#painel">Sair</a>':'<a href="#inicio" class="'+(r=="inicio"?"on":"")+'">Início</a><a class="cta-n btn sm" href="#agendar">Agendar</a>')+'</nav></div></header>'}
+function home(){
+ var nt=notices.length?'<section class="blk"><h2 class="t">Avisos</h2><p class="sub">Novidades e recados da Samiria.</p><div class="notices">'+notices.map(function(n){return'<div class="notice"><i>'+n.ic+'</i><div><b>'+esc(n.t)+'</b><span>'+esc(n.d)+'</span></div></div>'}).join("")+'</div></section>':"";
+ var g=PH;
+ var sl=g.map(function(p){return'<div class="slide" style="background:'+(p.img?'center/cover url('+p.img+')':'linear-gradient(150deg,'+p.c+')')+'">'+(p.img?'':'<svg viewBox="0 0 40 60" fill="none" stroke="#fff" stroke-width="1.5"><path d="M10 58V22Q10 6 20 6T30 22v36Z"/></svg>')+'<span>'+esc(p.l)+'</span></div>'}).join("");
+ return'<section class="hero"><div><h1>Unhas lindas,<em>cuidado de verdade</em></h1><p>Escolha o serviço, veja os horários livres e peça o seu agendamento em menos de um minuto. A Samiria confirma pelo WhatsApp.</p><div class="cta"><a class="btn" href="#agendar">Agendar meu horário</a><a class="btn ghost" href="#trabalhos">Ver trabalhos</a></div></div><svg viewBox="0 0 300 260" fill="none"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8c6a22"/><stop offset=".5" stop-color="#e9cf86"/><stop offset="1" stop-color="#b48a35"/></linearGradient></defs><path class="sw" d="M30 150C30 215 120 190 150 150S250 90 270 130" stroke="url(#g)" stroke-width="2.5" stroke-linecap="round"/><text x="150" y="150" text-anchor="middle" font-family="Great Vibes,cursive" font-size="92" fill="url(#g)">sl</text><path d="M255 150h30v38q0 14-15 14t-15-14z" fill="url(#g)"/><rect x="262" y="138" width="16" height="12" rx="2" fill="url(#g)"/></svg></section>'+nt+'<section class="blk" id="trabalhos"><h2 class="t">Trabalhos da Samiria</h2><p class="sub">Alguns dos últimos resultados. Deslize para ver mais.</p><div class="car" id="car">'+sl+'</div><div class="dots" id="dots">'+g.map(function(_,i){return'<button aria-label="Foto '+(i+1)+'" data-act="slide" data-i="'+i+'"></button>'}).join("")+'</div></section><section class="blk"><h2 class="t">Serviços e preços</h2><p class="sub">Toque em um serviço para começar o agendamento.</p><div class="svcs">'+SERV.filter(function(s){return s[4]}).map(function(s){return'<button class="svc" data-act="pick" data-n="'+s[1]+'"><span class="ic">'+s[0]+'</span><b>'+s[1]+'</b><small>'+s[2]+'</small><em class="pr">R$ '+s[3]+',00</em></button>'}).join("")+'</div></section><section class="blk"><div class="how"><div><b>1. Escolha</b><span>Selecione o que você quer fazer.</span></div><div><b>2. Marque</b><span>Veja só os horários que a Samiria liberou.</span></div><div><b>3. Confirme</b><span>Você recebe a confirmação no WhatsApp.</span></div></div></section><footer>Samiria Lima · Nail Designer<br><a href="https://wa.me/5588994927718" target="_blank" rel="noopener">WhatsApp (88) 99492-7718</a><br><a href="#painel">Área da profissional</a><br><small>Desenvolvido por Vitor Emanuel</small></footer>'}
+function book(){
+ var s=S.step,days="";
+ for(var i=1;i<=21;i++){var k=key(addD(i)),f=free(k).length;days+='<button class="day'+(f?" has":"")+(S.date==k?" on":"")+'" '+(f?"":"disabled")+' data-act="date" data-k="'+k+'"><small>'+wd(k)+'</small><b>'+k.slice(8)+'</b></button>'}
+ var body="";
+ if(s==1)body='<h2 class="t">O que vamos fazer?</h2><p class="sub">Você pode escolher mais de um serviço.</p><div class="svcs">'+SERV.filter(function(v){return v[4]}).map(function(v){var on=S.svc.indexOf(v[1])>-1;return'<button class="svc'+(on?" on":"")+'" data-act="pick2" data-n="'+v[1]+'"><span class="ck">✓</span><span class="ic">'+v[0]+'</span><b>'+v[1]+'</b><small>'+v[2]+'</small><em class="pr">R$ '+v[3]+',00</em></button>'}).join("")+'</div><div class="row"><span></span><button class="btn" data-act="next" '+(S.svc.length?"":"disabled")+'>Continuar</button></div>';
+ if(s==2)body='<h2 class="t">Qual dia e horário?</h2><p class="sub">Os dias com ponto dourado têm horários livres.</p><div class="days">'+days+'</div>'+(S.date?'<p style="margin:8px 0 0;font-weight:600;text-transform:capitalize">'+longD(S.date)+'</p><div class="times">'+free(S.date).map(function(t){return'<button class="chip'+(S.time==t?" on":"")+'" data-act="time" data-t="'+t+'">'+t+'</button>'}).join("")+'</div>':'<p class="sub">Escolha um dia para ver os horários.</p>')+'<div class="row"><button class="btn ghost" data-act="back">Voltar</button><button class="btn" data-act="next" '+(S.time?"":"disabled")+'>Continuar</button></div>';
+ if(s==3)body='<h2 class="t">Seus dados</h2><p class="sub">A confirmação chega no seu WhatsApp.</p><label for="nm">Nome</label><input id="nm" autocomplete="name" value="'+esc(S.name)+'" placeholder="Como podemos te chamar?"><label for="ph">WhatsApp</label><input id="ph" inputmode="tel" autocomplete="tel" value="'+esc(S.phone)+'" placeholder="(88) 99999-9999"><label for="ob">Observação <small>(opcional)</small></label><textarea id="ob" rows="3" placeholder="Cor, formato, alergia a algum produto…">'+esc(S.obs)+'</textarea><div class="sum"><b>'+esc(S.svc.join(", "))+'</b><br>'+longD(S.date)+" às "+S.time+'<br><small>Valor estimado: R$ '+tot(S.svc)+',00. O valor final é confirmado pela Samiria.</small></div><div class="row"><button class="btn ghost" data-act="back">Voltar</button><button class="btn" data-act="send">Enviar solicitação</button></div>';
+ return'<div style="max-width:680px;margin:0 auto;padding:10px 0 20px"><div class="prog">'+[1,2,3].map(function(n){return'<i class="'+(n<=s?"on":"")+'"></i>'}).join("")+'</div><div class="card">'+body+'</div></div>'}
+function thanks(){var l=S.last;if(!l)return'<div class="thanks"><h1>Nenhum pedido por aqui</h1><a class="btn" href="#agendar">Agendar</a></div>';
+ return'<div class="thanks"><div class="seal">✓</div><h1>Pedido enviado, '+esc(l.name.split(" ")[0])+'!</h1><p>A Samiria vai confirmar o seu horário pelo WhatsApp que você informou. Fique de olho nas mensagens.</p><div class="card sum" style="max-width:420px;margin:0 auto 24px;text-align:left"><b>'+esc(l.svc.join(", "))+'</b><br>'+longD(l.date)+" às "+l.time+'</div><a class="btn" href="#inicio">Voltar ao início</a></div>'}
+function pro(){
+ var pend=reqs.filter(function(r){return r.st=="pendente"}).length,tk=key(addD(0)),conf=reqs.filter(function(r){return r.st=="confirmado"}).length;
+ var T=[["req","📥","Pedidos"],["hor","🕒","Horários"],["srv","💅","Serviços"],["avi","📣","Avisos"],["fot","🖼️","Fotos"]];
+ var side='<div class="side">'+T.map(function(x){return'<button class="'+(P.tab==x[0]?"on":"")+'" data-act="tab" data-t="'+x[0]+'"><span class="bi">'+x[1]+(x[0]=="req"&&pend?'<i class="badge">'+pend+'</i>':"")+'</span>'+x[2]+'</button>'}).join("")+'</div>';
+ var m="";
+ if(P.tab=="req"){
+  var list=reqs.filter(function(r){return P.f=="todos"||r.st==P.f});
+  m='<div class="stats"><div class="stat"><b>'+pend+'</b><span>aguardando resposta</span></div><div class="stat"><b>'+conf+'</b><span>confirmados</span></div><div class="stat"><b>'+reqs.length+'</b><span>pedidos no total</span></div></div><div class="tabs">'+["todos","pendente","confirmado","recusado"].map(function(f){return'<button class="'+(P.f==f?"on":"")+'" data-act="filt" data-f="'+f+'">'+f[0].toUpperCase()+f.slice(1)+'</button>'}).join("")+'</div>'+(list.length?list.map(function(r){return'<div class="req"><div><b>'+esc(r.name)+'</b> <span class="st '+r.st+'">'+r.st+'</span><p>'+esc(r.svc.join(", "))+'</p><p style="text-transform:capitalize">'+longD(r.date)+" às "+r.time+' · '+esc(r.phone)+'</p>'+(r.obs?'<p>“'+esc(r.obs)+'”</p>':"")+'</div><div style="display:flex;gap:8px;flex-wrap:wrap">'+(r.st=="pendente"?'<button class="btn sm" data-act="ok" data-id="'+r.id+'">Confirmar no WhatsApp</button><button class="btn sm ghost" data-act="no" data-id="'+r.id+'">Recusar</button>':'<button class="btn sm ghost" data-act="chat" data-id="'+r.id+'">Abrir conversa</button>')+'<button class="btn sm ghost" data-act="delr" data-id="'+r.id+'">Excluir</button></div></div>'}).join(""):'<div class="empty">Nenhuma solicitação nesta lista.</div>')}
+ if(P.tab=="hor"){
+  var ds="";for(var i=0;i<28;i++){var k=key(addD(i));ds+='<button class="day'+((avail[k]||[]).length?" has":"")+(P.day==k?" on":"")+'" data-act="pday" data-k="'+k+'"><small>'+wd(k)+'</small><b>'+k.slice(8)+'</b></button>'}
+  var cur=avail[P.day]||[],extra=cur.filter(function(t){return ALL.indexOf(t)<0});
+  m='<h2 class="t">Meus horários</h2><p class="sub">Toque nos horários em que você atende. Só eles aparecem para as clientes.</p><div class="days">'+ds+'</div><p style="font-weight:600;text-transform:capitalize;margin:6px 0 0">'+longD(P.day)+'</p><div class="times">'+ALL.concat(extra).map(function(t){return'<button class="chip'+(cur.indexOf(t)>-1?" on":"")+'" data-act="tog" data-t="'+t+'">'+t+(cur.indexOf(t)>-1?" ✕":"")+'</button>'}).join("")+'</div><div class="row" style="justify-content:flex-start"><input id="ct" type="time" style="width:140px" aria-label="Horário personalizado"><button class="btn sm ghost" data-act="addt">Adicionar horário</button></div><div class="row" style="justify-content:flex-start"><button class="btn sm dark" data-act="rep">Repetir nos próximos 7 dias</button><button class="btn sm ghost" data-act="clr">Dia de folga</button></div>'}
+ if(P.tab=="srv"){m='<h2 class="t">Serviços e preços</h2><p class="sub">Ajuste os valores e esconda o que você não faz no momento.</p><div class="card" style="padding:6px 18px">'+SERV.map(function(s,i){return'<div class="nrow"><span>'+s[0]+' <b>'+s[1]+'</b></span><span style="display:flex;gap:8px;align-items:center">R$<input data-pi="'+i+'" type="number" min="0" value="'+s[3]+'" style="width:76px;padding:9px" aria-label="Preço de '+s[1]+'"><button class="btn sm '+(s[4]?"":"ghost")+'" data-act="vis" data-i="'+i+'">'+(s[4]?"Visível":"Oculto")+'</button></span></div>'}).join("")+'</div>'}
+ if(P.tab=="fot"){m='<h2 class="t">Fotos dos trabalhos</h2><p class="sub">Aparecem no carrossel da página inicial. Toque no ✕ para remover.</p><label class="btn" for="up" style="cursor:pointer;display:inline-flex">Adicionar fotos</label><input id="up" type="file" accept="image/*" multiple hidden><div class="gal">'+PH.map(function(p,i){return'<div class="gi" style="background:'+(p.img?'center/cover url('+p.img+')':'linear-gradient(150deg,'+p.c+')')+'"><button data-act="delp" data-i="'+i+'" aria-label="Remover foto">✕</button></div>'}).join("")+'</div>'}
+ if(P.tab=="avi"){
+  m='<h2 class="t">Avisos para clientes</h2><p class="sub">Aparecem na página inicial do site.</p><div class="card" style="padding:8px 22px 22px">'+(notices.length?notices.map(function(n){return'<div class="nrow"><span>'+n.ic+" <b>"+esc(n.t)+"</b><br><small style='color:var(--muted)'>"+esc(n.d)+'</small></span><button class="btn sm ghost" data-act="deln" data-id="'+n.id+'">Remover</button></div>'}).join(""):'<div class="empty" style="margin-top:14px">Nenhum aviso publicado.</div>')+'<label for="nt">Título</label><input id="nt" placeholder="Ex.: Fechado no feriado"><label for="nd">Mensagem</label><textarea id="nd" rows="2" placeholder="Explique em uma frase"></textarea><div class="row"><span></span><button class="btn" data-act="addn">Publicar aviso</button></div></div>'}
+ return'<div class="panel">'+side+'<div>'+m+'</div></div>'}
+function render(){
+ var r=location.hash.slice(1)||"inicio",isPro=r=="painel";
+ header(isPro,r);clearInterval(carT);
+ var a=$("#app");
+ var sy=window.scrollY,dsb=$(".days"),dl=dsb?dsb.scrollLeft:0;a.innerHTML=r=="agendar"?book():r=="obrigado"?thanks():isPro?(session?pro():login()):home();SIG=sg();document.body.className=isPro?"pro":"";var ds2=$(".days");if(ds2)ds2.scrollLeft=dl;window.scrollTo(0,sy);
+ if(r=="inicio"){var c=$("#car"),n=PH.length,ix=0,dots=document.querySelectorAll("#dots button");
+  var go=function(i){ix=i;var s=c.children[i];c.scrollTo({left:s.offsetLeft-(c.clientWidth-s.clientWidth)/2,behavior:"smooth"})};
+  c.addEventListener("scroll",function(){var m=c.scrollLeft+c.clientWidth/2,b=0,bd=1e9;for(var i=0;i<n;i++){var s=c.children[i],d=Math.abs(s.offsetLeft+s.clientWidth/2-m);if(d<bd){bd=d;b=i}}ix=b;dots.forEach(function(d,i){d.classList.toggle("on",i==b)})});
+  if(!n)return;dots[0].classList.add("on");carT=setInterval(function(){go((ix+1)%n)},3500);
+  c.addEventListener("pointerdown",function(){clearInterval(carT)});window.__go=go}
+}
+function login(){return'<div style="max-width:420px;margin:30px auto"><div class="card"><h2 class="t">Área da profissional</h2><p class="sub">Entre com seu e-mail e senha.</p><label for="em">E-mail</label><input id="em" type="email" autocomplete="username"><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password"><div class="row"><span></span><button class="btn" data-act="login">Entrar</button></div></div></div>'}
+async function tick(){if(document.hidden)return;try{await load()}catch(x){return}var a=document.activeElement;if(sg()==SIG||(a&&/INPUT|TEXTAREA/.test(a.tagName)))return;if(S.time&&S.date&&busy(S.date,S.time)&&location.hash=="#agendar"){S.time=null;toast("Esse horário acabou de ser ocupado")}render()}
+document.addEventListener("click",async function(e){
+ var b=e.target.closest("[data-act]");if(!b)return;var d=b.dataset,act=d.act,rq;
+ try{
+ if(act=="slide"){window.__go(+d.i);return}
+ if(act=="logout"){await sb.auth.signOut();session=null;reqs=[];location.hash="inicio";render();return}
+ if(act=="login"){var lr=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});if(lr.error){toast("E-mail ou senha incorretos");return}session=lr.data.session;await load();render();return}
+ if(act=="pick"){S.svc=[d.n];S.step=1;location.hash="agendar";return}
+ if(act=="pick2"){var i=S.svc.indexOf(d.n);i>-1?S.svc.splice(i,1):S.svc.push(d.n)}
+ if(act=="date"){S.date=d.k;S.time=null}
+ if(act=="time")S.time=d.t;
+ if(act=="next"){S.step++;window.scrollTo(0,0)}
+ if(act=="back"){S.step--;window.scrollTo(0,0)}
+ if(act=="send"){S.name=$("#nm").value.trim();S.phone=$("#ph").value.trim();S.obs=$("#ob").value.trim();
+  if(S.name.length<2||S.phone.replace(/\D/g,"").length<10){toast("Preencha seu nome e um WhatsApp com DDD");return}
+  b.disabled=true;
+  var sr=await sb.from("bookings").insert({name:S.name,phone:S.phone,services:S.svc,day:S.date,time:S.time,notes:S.obs||null});
+  if(sr.error){toast(sr.error.code=="23505"?"Esse horário acabou de ser ocupado. Escolha outro.":"Não foi possível enviar. Tente de novo.");await load();S.time=null;S.step=2;render();return}
+  S.last={name:S.name,svc:S.svc.slice(),date:S.date,time:S.time};S.svc=[];S.date=S.time=null;S.step=1;S.obs="";location.hash="obrigado";return}
+ if(act=="tab"){P.tab=d.t;window.scrollTo(0,0)}
+ if(act=="filt")P.f=d.f;
+ if(act=="pday")P.day=d.k;
+ if(act=="vis"){var sv=SERV[+d.i];await run(sb.from("services").update({visible:!sv[4]}).eq("id",sv[5]));await load()}
+ if(act=="tog"){if((avail[P.day]||[]).indexOf(d.t)>-1)await run(sb.from("availability").delete().eq("day",P.day).eq("time",d.t));else await run(sb.from("availability").insert({day:P.day,time:d.t}));await load()}
+ if(act=="addt"){var v=$("#ct").value;if(v&&(avail[P.day]||[]).indexOf(v)<0){await run(sb.from("availability").insert({day:P.day,time:v}));await load()}}
+ if(act=="rep"){var src=(avail[P.day]||[]).slice(),rows=[],days=[];for(var q=1;q<=7;q++){var kk=key(new Date(fromKey(P.day).getTime()+q*864e5));days.push(kk);src.forEach(function(t){rows.push({day:kk,time:t})})}
+  await run(sb.from("availability").delete().in("day",days));if(rows.length)await run(sb.from("availability").insert(rows));await load();toast("Horários copiados para os próximos 7 dias")}
+ if(act=="clr"){await run(sb.from("availability").delete().eq("day",P.day));await load();toast("Dia marcado como folga")}
+ if(act=="ok"||act=="no"||act=="chat"){rq=reqs.filter(function(r){return r.id==d.id})[0];
+  var when=longD(rq.date)+" às "+rq.time,sv2=rq.svc.join(", ");
+  if(act=="ok"){wa(rq,"Olá, "+rq.name+"! Aqui é a Samiria Lima, Nail Designer. Seu horário de "+sv2+" está confirmado para "+when+". Te espero! ✨");await run(sb.from("bookings").update({status:"confirmado"}).eq("id",rq.id))}
+  if(act=="no"){wa(rq,"Olá, "+rq.name+"! Aqui é a Samiria Lima. Não consigo atender em "+when+". Podemos escolher outro horário?");await run(sb.from("bookings").update({status:"recusado"}).eq("id",rq.id))}
+  if(act=="chat")wa(rq,"Olá, "+rq.name+"! Aqui é a Samiria Lima, Nail Designer.");
+  await load()}
+ if(act=="delr"){await run(sb.from("bookings").delete().eq("id",d.id));await load();toast("Solicitação excluída e horário liberado")}
+ if(act=="deln"){await run(sb.from("notices").delete().eq("id",d.id));await load()}
+ if(act=="addn"){var nt=$("#nt").value.trim(),nd=$("#nd").value.trim();if(!nt){toast("Escreva um título para o aviso");return}await run(sb.from("notices").insert({title:nt,body:nd||null}));await load();toast("Aviso publicado")}
+ if(act=="delp"){var ph=PH[+d.i];await run(sb.storage.from("gallery").remove([ph.path]));await run(sb.from("gallery").delete().eq("id",ph.id));await load()}
+ }catch(x){return}
+ render();
+});
+document.addEventListener("change",async function(e){
+ var t=e.target;
+ if(t.id=="up"){var fs=Array.prototype.slice.call(t.files);toast("Enviando fotos…");
+  for(var n=0;n<fs.length;n++){var bl=await shrink(fs[n]),ext=bl.type=="image/jpeg"?"jpg":(fs[n].name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,""),p=Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
+   var u=await sb.storage.from("gallery").upload(p,bl,{contentType:bl.type||fs[n].type});if(u.error){toast("Erro ao enviar foto: "+u.error.message);continue}
+   await sb.from("gallery").insert({path:p,label:"Novo trabalho",position:PH.length+n+1})}
+  t.value="";await load();render();toast("Fotos enviadas");return}
+ var i=t.dataset&&t.dataset.pi;
+ if(i!=null){var s=SERV[+i],v=Math.max(0,+t.value||0);s[3]=v;try{await run(sb.from("services").update({price:v}).eq("id",s[5]));toast("Preço salvo")}catch(x){}}
+});
+document.addEventListener("keydown",function(e){if(e.key=="Enter"&&e.target.id=="pw"){var l=document.querySelector("[data-act=login]");if(l)l.click()}});
+window.addEventListener("hashchange",function(){render();window.scrollTo(0,0)});
+$("#app").innerHTML='<p class="sub" style="padding:80px 0;text-align:center">Carregando…</p>';
+(async function(){
+ try{var gs=await sb.auth.getSession();session=gs.data.session;await load()}catch(x){}
+ sb.auth.onAuthStateChange(function(ev,ss){session=ss});
+ sb.channel("rt").on("postgres_changes",{event:"*",schema:"public"},function(){clearTimeout(lt);lt=setTimeout(tick,500)}).subscribe();
+ setInterval(tick,15000);render();
+})();
+</script>
+</body>
+</html>
